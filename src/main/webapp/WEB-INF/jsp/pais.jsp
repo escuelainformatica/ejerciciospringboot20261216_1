@@ -10,8 +10,9 @@
     PaisRepo repo = springBoot.getBean(PaisRepo.class);
 
     var paises=repo.listar();
-     request.setAttribute("paises", paises); // para poder usar ${paises}
+    request.setAttribute("paises", paises); // para poder usar ${paises}
 %>
+<a href='/pais/insertar'>insertar</a><br/>
 <table border="1">
     <thead>
         <tr>
