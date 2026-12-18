@@ -12,12 +12,17 @@
     var boton=ingreso.get("boton")==null?"":ingreso.get("boton")[0]; // del mapa, obtengo si el boton se ha presionado
     
 
-    Pais pais=new Pais(0,"");
+    Pais pais=new Pais(0L,"");
     if(boton.equals("agregar")) {
         pais=repo.obtener( ingreso);
         repo.actualizar(pais);
+        out.println("<script>");
+        out.println("window.location.replace('http://localhost:8080/pais?mensaje=datos actualizados');");
+        out.println("</script>");
     } else { /// http://localhost:8080/pais/actualizar?campo=*
-        String campo=ingreso.get("campo")==null?"":ingreso.get("campo");
+        Long campo=ingreso.get("num")==null?0:Long.parseLong(ingreso.get("num")[0]);
+        pais=repo.obtenerUsandoID(campo);
+
     }
 %>
 

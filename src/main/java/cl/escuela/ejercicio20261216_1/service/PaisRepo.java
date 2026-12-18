@@ -16,7 +16,7 @@ public class PaisRepo {
         var sql="select id,nombre from paises order by id";
         return(tpl.query(sql,(r,i)->new Pais(r.getLong(1),r.getString(2)) ));
     }    
-    public Pais obtener(Long id) {
+    public Pais obtenerUsandoID(Long id) {
         var sql="select id,nombre from paises where id=?";
         List<Pais> resultado=tpl.query(sql,(r,i)->new Pais(r.getLong(1),r.getString(2)),id );
         if(resultado.size()==0) {
@@ -32,7 +32,7 @@ public class PaisRepo {
         tpl.update(sql,pais.nombre());
     }
     public void actualizar(Pais pais) {
-        var sql="update from paises set nombre=? where id=?";
+        var sql="update paises set nombre=? where id=?";
         tpl.update(sql,pais.nombre(),pais.id());
     }
     public Pais obtener(Map<String, String[]> parameters) {

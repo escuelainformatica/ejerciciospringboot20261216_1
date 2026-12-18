@@ -11,8 +11,11 @@
 
     var paises=repo.listar();
     request.setAttribute("paises", paises); // para poder usar ${paises}
+    var ingreso= request.getParameterMap(); 
+    var mensaje=ingreso.get("mensaje")==null?"":ingreso.get("mensaje")[0];
 %>
 <a href='/pais/insertar'>insertar</a><br/>
+<h1><%=mensaje%></h1>
 <table border="1">
     <thead>
         <tr>
@@ -25,6 +28,7 @@
             <tr>
                 <td>${pais.id}</td>
                 <td>${pais.nombre}</td>
+                <td><a href='/pais/actualizar?num=${pais.id}'>editar</a></td>
             </tr>
         </c:forEach>
     </tbody>
