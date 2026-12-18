@@ -36,18 +36,24 @@ public class PaisController {
     public String insertar() {
         return "insertar"; //  /WEB-INF/jsp/insertar.jsp
     }
-    @RequestMapping("/pais/listarinsertar")
-    public String getMethodName() {
-        return "listarinsertar";
-    }
-    
-   
     @PostMapping("/pais/insertarpost")
     public String insertarPost() {
         // 1) colectar los datos
         // 2) insertar en la base
         return "insertar"; //  /WEB-INF/jsp/insertar.jsp
     }
+    
+    @RequestMapping("/pais/actualizar") // para get y post.
+    public String actualizar() {
+        return "actualizar"; //  /WEB-INF/jsp/actualizar.jsp
+    }
+    @RequestMapping("/pais/listarinsertar")
+    public String getMethodName() {
+        return "listarinsertar";
+    }
+    
+   
+
     
     
 
